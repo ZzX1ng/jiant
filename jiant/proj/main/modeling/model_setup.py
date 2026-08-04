@@ -88,7 +88,14 @@ def delegate_load_from_path(jiant_model: primary.JiantModel, weights_path: str, 
 
     """
     weights_dict = torch.load(weights_path)
-    return delegate_load(jiant_model=jiant_model, weights_dict=weights_dict, load_mode=load_mode)
+    result = delegate_load(jiant_model=jiant_model, weights_dict=weights_dict, load_mode=load_mode)
+    if hasattr(jiant_model.encoder, "_maybe_install_ffn_rank_pruning"):
+        jiant_model.encoder._maybe_install_ffn_rank_pruning()
+    if hasattr(jiant_model.encoder, "_maybe_install_ffn_low_rank"):
+        jiant_model.encoder._maybe_install_ffn_low_rank()
+    if hasattr(jiant_model.encoder, "_maybe_install_uniform_ptq"):
+        jiant_model.encoder._maybe_install_uniform_ptq()
+    return result
 
 
 def delegate_load(jiant_model, weights_dict: dict, load_mode: str):

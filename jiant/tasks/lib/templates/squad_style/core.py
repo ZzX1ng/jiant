@@ -5,7 +5,14 @@ import torch
 from dataclasses import dataclass
 from typing import Union, List, Dict, Optional
 
-from transformers.models.bert.tokenization_bert import whitespace_tokenize
+try:
+    from transformers.models.bert.tokenization_bert import whitespace_tokenize
+except ImportError:
+    def whitespace_tokenize(text):
+        text = text.strip()
+        if not text:
+            return []
+        return text.split()
 from transformers.tokenization_utils_base import TruncationStrategy
 
 

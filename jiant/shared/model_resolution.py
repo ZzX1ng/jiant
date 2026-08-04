@@ -72,8 +72,12 @@ def resolve_model_arch_tokenizer(tokenizer):
         ModelArchitecture
 
     """
-    assert len(TOKENIZER_CLASS_DICT.inverse[tokenizer.__class__]) == 1
-    return TOKENIZER_CLASS_DICT.inverse[tokenizer.__class__][0]
+    model_archs = TOKENIZER_CLASS_DICT.inverse[tokenizer.__class__]
+    if len(model_archs) == 1:
+        return model_archs[0]
+    if ModelArchitectures.BERT in model_archs:
+        return ModelArchitectures.BERT
+    raise AssertionError(model_archs)
 
 
 def resolve_is_lower_case(tokenizer):

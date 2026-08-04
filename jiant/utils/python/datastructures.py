@@ -239,6 +239,8 @@ class ExtendedDataClassMixin:
 
     @classmethod
     def get_annotations(cls):
+        if hasattr(cls, "__dataclass_fields__"):
+            return {k: v.type for k, v in cls.__dataclass_fields__.items()}
         return cls.__annotations__
 
     def to_dict(self):

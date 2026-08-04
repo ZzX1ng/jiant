@@ -6,7 +6,17 @@ import string
 from dataclasses import dataclass
 from typing import List, Dict
 
-from transformers.models.bert.tokenization_bert import BasicTokenizer
+try:
+    from transformers.models.bert.tokenization_bert import BasicTokenizer
+except ImportError:
+    class BasicTokenizer:
+        def __init__(self, do_lower_case=True):
+            self.do_lower_case = do_lower_case
+
+        def tokenize(self, text):
+            if self.do_lower_case:
+                text = text.lower()
+            return text.strip().split()
 from jiant.utils.display import maybe_tqdm
 
 
